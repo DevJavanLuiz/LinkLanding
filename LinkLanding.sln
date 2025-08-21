@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LinkLanding", "LinkLanding.csproj", "{5B231A57-8F08-F031-4585-2C8BF21F03CF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5B231A57-8F08-F031-4585-2C8BF21F03CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5B231A57-8F08-F031-4585-2C8BF21F03CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5B231A57-8F08-F031-4585-2C8BF21F03CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5B231A57-8F08-F031-4585-2C8BF21F03CF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E6F36C01-89B6-48DE-83B8-FEDE8D1E6843}
+	EndGlobalSection
+EndGlobal

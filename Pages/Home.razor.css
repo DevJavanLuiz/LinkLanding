@@ -1,0 +1,114 @@
+.page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(#ee4d2d, #ff7337);
+}
+
+/* Card com efeito espelhado (glass) */
+.card {
+    position: relative;
+    width: 360px;
+    max-width: 92vw;
+    padding: 18px 18px 12px 18px;
+    border-radius: 14px;
+
+    /* vidro: um pouco translúcido */
+    background: rgba(255, 255, 255, 0.08);
+
+    /* “espelhado” = desfoca o que está ATRÁS do card */
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+
+    /* borda e sombra delicadas */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .20);
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+    /* para os pseudo-elementos não vazarem */
+}
+
+/* brilho diagonal sutil por cima (vidro polido) */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.28) 0%,
+            rgba(255, 255, 255, 0.10) 35%,
+            rgba(255, 255, 255, 0.05) 60%,
+            rgba(255, 255, 255, 0.00) 100%);
+    mix-blend-mode: screen;
+}
+
+/* highlight elíptico no topo-esquerdo (reflexo) */
+.card::after {
+    content: "";
+    position: absolute;
+    top: -25%;
+    left: -15%;
+    width: 60%;
+    height: 60%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+            rgba(255, 255, 255, 0.45) 0%,
+            rgba(255, 255, 255, 0.15) 45%,
+            rgba(255, 255, 255, 0.00) 70%);
+    transform: rotate(12deg);
+}
+
+/* Fallback quando o navegador não suporta backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .card {
+        background: rgba(255, 255, 255, 0.16);
+    }
+}
+
+.avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 9999px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 12px auto;
+    border: 3px solid rgba(255, 255, 255, .7);
+}
+
+h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.subtitle {
+    margin: 6px 0 18px 0;
+    opacity: .9;
+}
+
+.stack {
+    display: grid;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.social a {
+    color: #ffffff;
+    opacity: .9;
+    font-size: 20px;
+    transition: opacity .2s ease, transform .05s ease;
+}
+
+.social a:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}

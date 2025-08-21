@@ -1,0 +1,46 @@
+@inherits ComponentBase
+
+<a class="link-button"
+   href="@Href"
+   target="@Target"
+   rel="@Rel"
+   @onclick="HandleClick"
+   style="@ButtonStyle">
+
+  <div class="icon" style="@IconStyle">
+    <i class="@IconClass"></i>
+  </div>
+
+  <span>@Text</span>
+</a>
+
+@code {
+    [Parameter] public string Text { get; set; } = "";
+    [Parameter] public string IconClass { get; set; } = "bi bi-link-45deg";
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public bool OpenInNewTab { get; set; } = true;
+
+    // Customizações simples por parâmetro (opcional)
+    [Parameter] public string? IconBackground { get; set; }   // ex: "#e8f0fe"
+    [Parameter] public string? ButtonBackground { get; set; } // ex: "#ffffff"
+    [Parameter] public string? ButtonBorder { get; set; }     // ex: "1px solid #e5e7eb"
+
+    // Clique programático (se quiser usar como botão), ignorado se Href != null
+    [Parameter] public EventCallback OnClick { get; set; }
+
+    private string? Target => Href is null ? null : (OpenInNewTab ? "_blank" : null);
+    private string? Rel    => Href is null ? null : (OpenInNewTab ? "noopener noreferrer" : null);
+
+    private async Task HandleClick(MouseEventArgs _)
+    {
+        if (Href is null && OnClick.HasDelegate)
+            await OnClick.InvokeAsync();
+    }
+
+    private string ButtonStyle =>
+        $"background:{ButtonBackground ?? "#ffffff"};" +
+        $"border:{ButtonBorder ?? "1px solid rgba(0,0,0,.06)"};";
+
+    private string IconStyle =>
+        $"background:{IconBackground ?? "#e8f0fe"};";
+}

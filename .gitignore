@@ -1,0 +1,87 @@
+########################
+# SO / Editor gerais
+########################
+# Windows / macOS / Linux
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+*.swp
+*~
+
+# VS Code (ignore tudo, mas permita arquivos úteis do time)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# JetBrains Rider / ReSharper
+.idea/
+*.sln.iml
+_ReSharper*/
+*.DotSettings.user
+
+########################
+# .NET / Visual Studio
+########################
+.vs/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]ogs/
+logs/
+*.log
+*.cache
+
+# Testes / cobertura
+TestResults/
+*.coverage
+*.coveragexml
+coverage/
+
+# Publish temporários
+**/Properties/PublishProfiles/*.pubxml.user
+*.PublishSettings
+
+# App settings locais (mantenha appsettings.json versionado se usar)
+appsettings.Development.json
+appsettings.Local.json
+*.secret.json
+secrets.json
+
+########################
+# Blazor / Web
+########################
+# Arquivos gerados de scoped CSS ficam em obj (já ignorado), mas se tiver build externo:
+wwwroot/dist/
+wwwroot/.cache/
+
+########################
+# Node / Front tooling (se usar Tailwind, Vite, etc.)
+########################
+node_modules/
+.pnpm-store/
+.pnp.*
+.npm/
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+!.yarn/sdks
+!.yarn/versions
+dist/
+build/
+.tmp/
+.cache/
+
+# Env (se usar)
+.env
+.env.*
+!.env.example
